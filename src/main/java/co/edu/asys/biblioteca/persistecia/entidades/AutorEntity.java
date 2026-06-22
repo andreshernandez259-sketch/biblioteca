@@ -1,24 +1,22 @@
 package co.edu.asys.biblioteca.persistecia.entidades;
 
+
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "Reseñas")
+@Table(name = "Autores")
 @Getter
 @Setter
 @NoArgsConstructor
-public class ReseñasEntity {
+public class AutorEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @ManyToOne
-    @JoinColumn(name = "id_usuario")
-    private ReseñasEntity usuario;
-    @ManyToOne
-    @JoinColumn(name = "id_libro")
-    private ReseñasEntity Libro;
-    private int puntuacion;
+    private int edad;
+    private String nombre;
+    private String biografia;
 }

@@ -6,19 +6,22 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "Municipio")
+@Table(name = "municipio")
+@NoArgsConstructor
 @Getter
 @Setter
-@NoArgsConstructor
-
 public class MunicipioEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String nombre;
-    private int condigo_postal;
-    @ManyToOne
-    @JoinColumn(name = "id_Pais")
-    private MunicipioEntity Pais;
 
+    @Column(name = "nombre")
+    private String nombre;
+
+    @Column(name = "codigo_postal")
+    private Integer codigoPostal;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_pais")
+    private PaisEntity pais;
 }

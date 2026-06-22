@@ -4,17 +4,23 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
 @Entity
-@Table(name = "Usuario")
+@Table(name = "usuarios")
+@NoArgsConstructor
 @Getter
 @Setter
-@NoArgsConstructor
 public class UsuarioEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String nombre;
-    private String cedula;
-    private String correo;
 
+    @Column(name = "nombre")
+    private String nombre;
+
+    @Column(name = "documento_identidad")
+    private String documentoIdentidad;
+
+    @Column(name = "correo")
+    private String correo;
 }

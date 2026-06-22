@@ -6,19 +6,21 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "Multas")
+@Table(name = "Membresias")
+@NoArgsConstructor
 @Getter
 @Setter
-@NoArgsConstructor
-public class MultasEntity {
+public class MembresiaEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @ManyToOne
-    @JoinColumn(name = "id_renta")
-    private  MultasEntity Renta;
-    private int monto;
-    private String estado;
-    private int fechaPagar;
 
+    @Column(name = "tipo")
+    private String tipo;
+
+    @Column(name = "limite_libros")
+    private Integer limiteLibros;
+
+    @Column(name = "dias_prestamo")
+    private Integer diasPrestamo;
 }

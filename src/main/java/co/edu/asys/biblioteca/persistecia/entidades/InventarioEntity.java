@@ -6,18 +6,22 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "Inventario")
+@Table(name = "inventario")
+@NoArgsConstructor
 @Getter
 @Setter
-@NoArgsConstructor
-
 public class InventarioEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String nombre;
-    private int existencias;
-    @ManyToOne
-    @JoinColumn(name = "id_Categoria")
-    private InventarioEntity Categoria;
+
+    @Column(name = "nombres")
+    private String nombres;
+
+    @Column(name = "existencisas")
+    private Integer existencias;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id-categorias")
+    private CategoriaEntity categoria;
 }

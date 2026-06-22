@@ -6,17 +6,21 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "Ubicacion")
+@Table(name = "ubicacion")
+@NoArgsConstructor
 @Getter
 @Setter
-@NoArgsConstructor
-
 public class UbicacionEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private int piso;
-    private int pasillo;
-    private int estanteria;
 
+    @Column(name = "piso")
+    private String piso;
+
+    @Column(name = "pasillo")
+    private String pasillo;
+
+    @Column(name = "estanteria")
+    private String estanteria;
 }
